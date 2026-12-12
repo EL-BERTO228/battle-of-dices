@@ -1,0 +1,188 @@
+		EXERCICE 1 :
+import math 
+estE = math.sqrt ( 5 + math.sqrt ( 4 + math.sqrt (3)))
+precE = abs (math.e - estE)
+print(f"Estimation of e = {estE :.5f}")
+print (f"precision = {precE}")
+
+estPi = math.sqrt ( 7 + math.sqrt ( 6 + math.sqrt (5)))
+precPi = abs (math.pi - estPi)
+print(f"Estimation of e = {estPi :.6f}")
+print (f"precision = {precPi}")
+
+		EXERCICE 2:
+import time 
+def countdown ( nb ) :
+    for i in range (nb,0,-1) :
+        print(i, end='\t',flush=True) # on same line separated by tab 
+        time.sleep(1)
+    print ("Go!")
+def main() :
+    nb = -1
+    while nb<=0 :
+        nb = int (input ("Enter a positive nb : "))
+        if nb<=0 :
+            print ("Try again , the nb must be positive ")
+    countdown(nb)
+main()
+
+		EXERCICE 3 :
+import math
+import random
+n=0
+N = 100
+for _ in range(N) :
+    x = random.uniform(-1,1)
+    y = random.uniform(-1,1)
+    distance = math.sqrt (x**2 + y**2)
+    if distance <= 1 :
+        n+=1
+estPi = 4 * n/N
+print(f"Estimation of pi = {estPi}")
+
+OPTION 2: (using sys)
+import math
+import random
+import sys
+n=0
+if len(sys.argv) < 2 :
+    sys.exit("Too few arguments ")
+N = int(sys.argv[1]) 
+for _ in range(N) :
+    x = random.uniform(-1,1)
+    y = random.uniform(-1,1)
+    distance = math.sqrt (x**2 + y**2)
+    if distance <= 1 :
+        n+=1
+estPi = 4 * n/N
+print(f"Estimation of pi = {estPi}")
+
+		EXERCICE 4 :
+import math
+import random
+import time 
+
+N=-1
+while True :
+    N=int (input ( "Enter an upper positive bound : "))
+    if N<=0 :
+        print ("ATTENTION : the upper bound must be positive : ")
+        continue
+    break
+
+nb_trials = 0
+nb=random.randint(0,N)
+start_time=time.time()
+while True :
+    nUser = int (input ("Choose a number :"))
+    nb_trials +=1
+    if nUser < nb :
+        print("Try again, too small ")
+        continue
+    elif nUser > nb :
+        print("Try again, too large")
+    else : 
+        print("Congratulations, you won!")
+        break
+end_time=time.time()
+total_time=end_time - start_time 
+min_trials=round(math.log2(N - nb + 1))
+print(f"It took you {nb_trials} rounds and {total_time:.2f} seconds to guess the numb")
+print(f"Minimum number of trials to guess the nb = {min_trials}")
+if nb_trials <= min_trials : 
+    print("Score : excellent")
+elif nb_trials <= min_trials + 3: 
+    print("Score : very good")
+elif nb_trials <= min_trials + 5: 
+    print("Score : good")
+elif nb_trials <= min_trials + 7 : 
+    print("Score : excellent")
+else :
+    print("Try harder next time ")
+
+		EXERCICE 5 :
+
+import random
+def menu () :
+    print("************************")
+    print("** A simple math quiz **")
+    print("************************")
+    print("1. Addition")
+    print("2. Substraction")
+    print("3. Multiplication")
+    print("4. Exit")
+    print("------------------------")
+    choice=int (input ("Enter your choice : "))
+    return choice
+def generate_nb (level) :
+    match level : #if level == 1
+        case 1: 
+            return random.randint(0,9)
+        case 2 :
+            return random.randint (10,99)
+        case 3 :
+            return random.randint (100,999)
+def generate2_nb (level) :
+    if level ==1 :
+        return random.randint(0,9)
+    return random.randint(10**(level-1),10**level-1)
+
+def generate_operation (level,choice) :
+    nb1=generate2_nb(level)
+    nb2=generate2_nb( level)
+    print("Write your answer : ")
+    match choice :
+        case 1 :
+            res = nb1 + nb2
+            answer=int(input(f"{nb1} + {nb2} = "))
+        case 2 :
+            res = nb1 - nb2
+            answer=int(input(f"{nb1} - {nb2} = "))
+        case 3 :
+            res = nb1 * nb2
+            answer=int(input(f"{nb1} * {nb2} = "))
+    if res == answer :
+        return "Corret"
+    return "Incorrect"
+    #return "correct" if res == answer else "incorrect" 
+         
+def operation(level,choice) :
+    match choice : 
+        #case 1 | 2 | 3 :
+        case choice if 1<=choice<=3 :
+            return generate_operation(level,choice)
+        case 4 :
+            return "Goodbye"
+        case _ :
+            return "Invalid choice"
+def main() :
+    print("***********************************")
+    print("** Choose your level : 1 , 2 , 3 **")
+    print("***********************************")
+    level = int ( input ("Level : "))
+    while not 1 <= level <= 3 :
+        print("Error : choose between 1 , 2 or 3")
+        level = int (input ("Level : "))
+
+    total_op = 0
+    correct_op = 0
+    while True :
+        choice=menu()
+        message = operation(level,choice)
+        print(message)
+        if message == "Correct" :
+            total_op+=1
+            correct_op+=1
+        elif message=="Incorrect" :
+            total_op+=1
+        elif message == "Goodbye" :
+            break
+    score = correct_op*100/total_op
+    print("----------------------------")
+    print(f"Your score is {score:.2f}%.")
+main()
+         
+
+
+ 
+

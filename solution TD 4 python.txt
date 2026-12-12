@@ -1,0 +1,63 @@
+EXERCICE 2:
+week = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+a)
+print (week[:5])
+print(week[0:5])
+print(week[5:])
+print(week[5:7])
+b)
+print (week[-7:-2])
+print (week[:-2])
+print (week[-2:])
+c)
+print (week[6:-1])
+print (week[-7])
+d) 
+print (week[6::-1})
+print (week[-1:-8:-1])
+print (week[-1::1])
+
+EXERCICE 3 :
+winter =['jan','feb','march']
+spring =['april','may','june']
+summer = ['july','aug','sep']
+autumn = ['oct','nov','dec']
+seasons = [autumn,winter,spring,summer]
+months = [seasons[0][0], seasons[3][2]]
+print(months)
+
+EXERCICE 4 :
+print(*list (range(0,91,9) , sep =',' ))
+
+EXERCICE 5 :
+print (len (range(2,100000,2)))
+print (len (list(range(2,100001,2))))
+
+EXERCICE 6 :
+nb = [50,20,-10,55,89,0,11,55,12,11]
+x = int (input ("Enter a number : "))
+print(f"The number {x} is repeated {nb.count(x)} time(s) in the list {nb}")
+
+EXERCICE 7 :
+def main () :
+    nb =[-12,55,23,45,100,89]
+    ind1 = int ( input ("Enter the first index : "))
+    if not 0 <= ind1 < len(nb) :
+        print("Error : index out of range")
+        return 
+    ind2 = int ( input ("Enter the second index : "))
+    if not 0 <= ind2 < len(nb) :
+        print("Error : index out of range")
+        return 
+    ind3 = int ( input ("Enter the third index : "))
+    if not 0 <= ind3 < len(nb) :
+        print("Error : index out of range")
+        return 
+    ind = [ind1,ind2,ind3]
+    ind.sort()
+    nb.reverse() #will contain the indices in desscending order
+    nb.pop (ind[0])
+    nb.pop (ind[1])
+    nb.pop (ind[2])
+    print(nb)
+main()

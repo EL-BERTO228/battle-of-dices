@@ -1,0 +1,80 @@
+EXERCICE 2:
+def calc_distance_3D (xA , yA , zA , xB , yB , zB ) :
+    return math.sqrt ((xB-xA)**2 + (yB-yA)**2 + (xB-zA)**2)
+def main() :
+    xA = int (input("xA = "))
+    yA = int (input("yA = "))
+    zA = int (input("zA = "))
+    xB = int (input("xB = "))
+    yB = int (input("yB = "))
+    zB = int (input("zB = "))
+    print(f"3D disatnce = {calc_distance_3D(xA , yA , zA , xB , yB , zB)}")
+main()
+
+EXERCICE 3:
+def compute_grade (score) :
+    if score>=0.9:
+        return 'A'
+    if score>=0.8:
+        return 'B'
+    if score>=0.7:
+        return 'C'
+    if score>=0.6:
+        return 'D'
+    else :
+          return 'F'
+def main() :
+    score=float(input ("Enter a score between 0 and 1.0"))
+    if not 0.0 <=score <= 1.0 :
+        print("Invalid score")
+    else :
+        print(f"score = {score}, grade={compute_grade(score)}")
+		
+EXERCICE 4 :
+def compute_pay (hours,rate) :
+    if 0 <= hours <= 40 :
+        salary = hours * rate
+    if hours > 40 :
+        salary = 40 * rate + (hours - 40)*rate
+    else : 
+        salary = 0
+    return salary
+def main() :
+    hours = float (input ("Enter your hours : "))
+    rate = float (input("Enter your rate : "))
+    print(f"salary is equal to {compute_pay(hours,rate):.2f}")
+	
+EXERCICE 5:
+def calculator(a,b,oper) :
+    match oper :
+        case '+' :
+            return a+b
+        case'-' :
+            return a-b
+        case '*' :
+            return a*b
+        case'/' :
+            if b!=0:
+                return a/b
+            else :
+                print("Error division by 0")
+                return None
+        case '%' :
+            if b!=0 :
+                return a%b
+            else :
+                print("Error division by 0")
+                return None 
+        case '**' :
+            return a**b
+        case _ :
+            print("Error : invalid operator ")
+            return None
+def main() :
+    a = float ( input ("Enter the first number : "))
+    b = float ( input ("Enter the second number : "))
+    oper = input ("Enter the operator between (+,-,/,*,**,%)")
+    res = calculator(a,b,oper)
+    if res!=None : #if res
+        print(f"{a} {oper} {b} = {res}")
+main()

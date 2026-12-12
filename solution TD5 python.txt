@@ -1,0 +1,72 @@
+		EXERCICE 1: 
+option 1:loop over index
+week = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+print(f'{week[0]} : back to work')
+for i in range(1,5) :
+    print(f'{week[i]} : working day')
+for i in range(4,7) :
+    print(f'{week[i]} : finally the weekend')
+	
+option 2:loop over value
+week = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+print(f'{week[0]} : back to work')
+for day in week[1:5] :
+    print(f'{day} : working day')
+for day in week[5:] :
+    print(f'{day} : finally the weekend')
+
+option 3:loop over value using conditions
+week = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+for day in week:
+    if day == 'monday':
+        print(f'{day} : back to work')
+    elif day in week[1:5] :
+        print(f'{day} : working day')
+    else :
+        print(f'{day} : finally the weekend')
+		
+		
+		EXERCICE 2:
+def main() :
+    nb = [] #nb=list()
+    print("Enter a number, 'end' to stop :" )
+    while True :
+        data = input (" > ")
+        if data == 'end' :
+            break
+        nb.append( int (data) )
+	if len (nb) > 0 :
+		print(f"The smallest value in {nb} is {minimum(nb)}")
+		print(f"The biggest value in {nb} is {maximum(nb)}")
+	else :
+		print("The list is empty")
+def minimum(nb) :
+    res=nb[0]
+    for el in nb[1:]:
+        if el < res :
+            res = el
+    return res
+def maximum(nb) :
+    res=nb[0]
+    for el in nb[1:] :
+        if el > res :
+            res = el
+    return res
+main()
+
+		EXERCICE 3:
+def main() :
+    limit = int ( input ("Enter a positive upper limit :" ) )
+    while limit <= 0 :
+        print("ATTENTION : the number must be positive")
+        limit = int ( input ("Enter a positive upper limit :" ) )
+    for nb in range(limit + 1) :
+        if nb%3 == 0 and nb%5 == 0 : #if not nb%3 and not nb%5
+            print("Multiple of 3 and 5")
+        elif not nb%3 : #nb%3 == 0 bcz nb%3 gives false with not it gives true 
+            print ("Multiple of 3")
+        elif not nb%5 :
+            print("Multiple of 5")
+        else: 
+            print(nb)
+main ()
